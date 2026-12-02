@@ -1517,6 +1517,34 @@ textarea.form-control {
   border: 0;
 }
 
+.map-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.35rem;
+  background-color: var(--color-white);
+  border-top: 1px solid var(--color-border);
+}
+
+.map-address {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-primary-dark);
+}
+
+.map-address svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
 /* ==========================================================================
    Pagini Legale (GDPR, Cookies, Termeni)
    ========================================================================== */

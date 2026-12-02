@@ -14,9 +14,9 @@ Acest fișier centralizează toate marcajele provizorii folosite în website, as
 - **Link telefon (`tel:`):** `tel:+40700000000`
 - **Link WhatsApp:** `https://wa.me/40700000000` (în format internațional fără `+`, ex. `https://wa.me/40722123456`)
 - **Email:** `contact@contacristina.ro`
-- **Adresă sediu:** `[Adresă exactă, Slobozia, jud. Ialomița]` (și `[Adresă exactă, Slobozia]` în JSON-LD din `index.html`)
+- **Adresă sediu (completată parțial):** `Strada Cuza Vodă (vis-à-vis de Judecătoria Ialomița), Slobozia, jud. Ialomița` — completată în toate cele 8 pagini `.html` și în JSON-LD (`index.html`). Opțional, când vor fi disponibile, se pot adăuga numărul / blocul / scara / apartamentul.
 - **Program de lucru:** momentan setat `Luni – Vineri: 09:00 – 17:00` (verificați și actualizați în `contact.html` și în JSON-LD din `index.html`).
-- **Hartă Google Maps (`contact.html`):** momentan centrată pe `Slobozia, Ialomita, Romania`; după stabilirea adresei exacte, actualizați parametrul `q=` din `<iframe>` cu adresa exactă.
+- **Hartă Google Maps (`contact.html` & JSON-LD `index.html`):** completată cu coordonatele exacte `44.56383299504264, 27.364353970361783` (zoom 17) și buton de navigație **„Deschide traseu în Google Maps”**.
 
 ## 3. Date oficiale de identificare și acreditări (CECCAR & UNPIR)
 Apar în footer-ul tuturor paginilor `.html`, pe `despre-cabinet.html`, `politica-confidentialitate.html` și `termeni-conditii.html`:
