@@ -52,7 +52,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 920 && siteNav.classList.contains('is-open')) {
+      if (window.innerWidth > 1024 && siteNav.classList.contains('is-open')) {
         closeNav();
       }
     });

@@ -1,46 +1,57 @@
-# Date oficiale de completat înainte de lansare — ContaCristina
+# Status date oficiale & checklist lansare — Iorga-Brihac A. Cristina-Mădălina
 
-Acest fișier centralizează toate marcajele provizorii folosite în website, astfel încât înlocuirea lor înainte de publicare să fie rapidă și fără omisiuni.
+Acest fișier centralizează stadiul datelor reale introduse din **Secțiunile 1–4** ale chestionarului completat de beneficiară și elementele care rămân de completat sau verificat înainte de lansarea oficială.
 
 ---
 
-## 1. Identitate & Brand (opțional, dacă se schimbă numele provizoriu)
-- `ContaCristina` — dacă se alege o altă denumire comercială sau numele titularului, înlocuiți în toate cele 8 pagini `.html` și în `favicon.svg`.
-- `[Nume și prenume titular]` — apare pe pagina `despre-cabinet.html` (sub cadrul fotografiei).
+## ✅ Completat pe site (din Secțiunile 1–4 ale chestionarului)
 
-## 2. Date de contact & Localizare
-Înlocuiți în toate paginile `.html` (header, secțiuni CTA, `contact.html`, footer, buton WhatsApp, JSON-LD în `index.html`):
-- **Telefon afișat:** `07XX XXX XXX`
-- **Link telefon (`tel:`):** `tel:+40700000000`
-- **Link WhatsApp:** `https://wa.me/40700000000` (în format internațional fără `+`, ex. `https://wa.me/40722123456`)
-- **Email:** `contact@contacristina.ro`
-- **Adresă sediu (completată parțial):** `Strada Cuza Vodă (vis-à-vis de Judecătoria Ialomița), Slobozia, jud. Ialomița` — completată în toate cele 8 pagini `.html` și în JSON-LD (`index.html`). Opțional, când vor fi disponibile, se pot adăuga numărul / blocul / scara / apartamentul.
-- **Program de lucru:** momentan setat `Luni – Vineri: 09:00 – 17:00` (verificați și actualizați în `contact.html` și în JSON-LD din `index.html`).
-- **Hartă Google Maps (`contact.html` & JSON-LD `index.html`):** completată cu coordonatele exacte `44.56383299504264, 27.364353970361783` (zoom 17) și buton de navigație **„Deschide traseu în Google Maps”**.
+### 1. Identitate & Brand
+- **Header (toate cele 8 pagini publice):** `Iorga-Brihac A. Cristina-Mădălina` / `Expert Contabil • Practician în Insolvență`.
+- **Denumire oficială completă (footer, `despre-cabinet.html`, pagini legale, JSON-LD `index.html`):** `Cabinet Individual de Insolvență și Expert Contabil Iorga-Brihac A. Cristina-Mădălina`.
+- **Titular (`despre-cabinet.html`):** `Iorga-Brihac A. Cristina-Mădălina`.
+- **Titluri SEO & meta descrieri (toate cele 8 pagini):** actualizate cu `Iorga-Brihac Cristina-Mădălina`.
 
-## 3. Date oficiale de identificare și acreditări (CECCAR & UNPIR)
-Apar în footer-ul tuturor paginilor `.html`, pe `despre-cabinet.html`, `politica-confidentialitate.html` și `termeni-conditii.html`:
-- `[Denumire oficială SRL]` — denumirea societății de contabilitate / expertiză contabilă
-- `[CUI]` — Cod Unic de Înregistrare al societății de contabilitate
-- `[Nr. Reg. Com.]` — Număr de ordine în Registrul Comerțului
-- `[Nr. autorizație CECCAR]` — Număr autorizație / carnet CECCAR
-- `[CII / SPRL]` — Denumirea oficială a Cabinetului Individual de Insolvență / SPRL
-- `[CIF cabinet insolvență]` — Codul de identificare fiscală al CII / SPRL (`despre-cabinet.html`, `politica-confidentialitate.html`)
-- `[Nr. autorizație UNPIR]` — Număr înregistrare / Tabloul UNPIR
-- `[Filiala UNPIR]` — Filiala UNPIR de apartenență (`despre-cabinet.html`)
-- **Notă deontologică CCF:** Sintagma „consultanță fiscală” (rezervată membrilor Camerei Consultanților Fiscali — CCF) a fost înlocuită cu „asistență fiscală și declarații” / „consultanță financiar-contabilă”. Aceasta poate fi reintrodusă doar dacă titularul deține și calitatea de Consultant Fiscal autorizat CCF.
+### 2. Date de contact, Program & Localizare
+- **Telefon:** `+40 723 536 441` (`tel:+40723536441`) — actualizat în header, CTA, `contact.html`, pagini legale și JSON-LD.
+- **WhatsApp:** `https://wa.me/40723536441` — actualizat în Hero, CTA, `contact.html` și butonul plutitor global.
+- **Email:** `theiscpertconta@gmail.com` (`mailto:theiscpertconta@gmail.com`) — actualizat în CTA, `contact.html`, pagini legale și JSON-LD.
+- **Program de lucru:** `Luni – Vineri: 09:00 – 17:00` (confirmat în `contact.html` și JSON-LD).
+- **Adresă sediu (corectată):** `Bd-ul Cosminului, Bl. BN3, Parter (vizavi de Tribunalul Ialomița), Slobozia, jud. Ialomița` — actualizată în toate cele 8 pagini, footer, hartă și JSON-LD.
+- **Hartă Google Maps (`contact.html` & JSON-LD):** coordonate exacte `44.56383299504264, 27.364353970361783` (zoom 17) + buton „Deschide traseu în Google Maps”.
 
-## 4. Documente legale
-- `[Data lansării]` — înlocuiți cu data publicării în `politica-confidentialitate.html`, `politica-cookies.html` și `termeni-conditii.html`.
+### 3. Date oficiale & Acreditări (parțial completate)
+- **Entitate contabilitate (CECCAR):** `The Icspert Contab SRL`, CUI: `45363081`, Filiala: `CECCAR Ialomița`.
+- **Cabinet insolvență (UNPIR):** `Iorga-Brihac A. Cristina-Mădălina — Cabinet Individual de Insolvență și Expert Contabil`.
+- **CCF:** Confirmat **Nu** — site-ul respectă strict normele deontologice (nu folosește sintagma „consultanță fiscală”, ci „asistență fiscală și declarații” / „consultanță financiar-contabilă”).
 
-## 5. Fotografie titular / birou
-- În `despre-cabinet.html`, înlocuiți blocul `.portrait-slot` cu o imagine reală `<img>` (recomandat raport `4:5`, format `.webp` sau `.jpg`, optimizată sub 250 KB, cu atribut `alt` descriptiv).
+### 4. Servicii de Contabilitate (`servicii-contabilitate.html` & `index.html`)
+- Cele 6 servicii principale actualizate cu mențiuni explicite pentru `ANAF, SPV, e-Factura, SAF-T` și `REVISAL`.
+- Adăugate cele 3 direcții noi selectate de beneficiară:
+  - **Contabilitate ONG, asociații și fundații**
+  - **Contabilitate profesii liberale și cabinete medicale**
+  - **Refacere evidență contabilă și rapoarte de analiză economică** (inclusiv alte raportări financiar-contabile la cerere)
 
-## 6. Conectarea formularului de contact la lansare
-- În `contact.html` și `js/main.js`, formularul are validare client-side completă și afișează un mesaj de confirmare.
-- Înainte de publicare:
-  1. Conectați formularul la un serviciu de trimitere email (ex. **Formspree**, **Web3Forms**, **Netlify Forms** sau un script PHP/backend propriu).
-  2. Eliminați paragraful `<p class="form-tech-note">...</p>` din `contact.html`.
+---
 
-## 7. Domeniu & SEO la publicare
-- După achiziționarea domeniului final (ex. `https://contacristina.ro`), adăugați `<link rel="canonical" ...>` și `og:url` în `<head>` pe fiecare pagină și generați un fișier `sitemap.xml` și `robots.txt`.
+## ⏳ Rămâne de completat / verificat înainte de lansarea oficială
+
+### 1. Marcaje oficiale rămase în HTML
+- `[Nr. Reg. Com.]` — Număr de ordine în Registrul Comerțului pentru **The Icspert Contab SRL** (footer pe toate cele 8 pagini, `despre-cabinet.html`, `politica-confidentialitate.html`).
+- `[Nr. autorizație CECCAR]` — Număr autorizație / carnet CECCAR (footer pe toate cele 8 pagini, `despre-cabinet.html`, `politica-confidentialitate.html`).
+- `[CIF]` — Cod de identificare fiscală al Cabinetului Individual de Insolvență (footer pe toate cele 8 pagini, `despre-cabinet.html`, `politica-confidentialitate.html`).
+- `[Nr. autorizație UNPIR]` — Număr înregistrare / Tabloul UNPIR (footer pe toate cele 8 pagini, `despre-cabinet.html`, `politica-confidentialitate.html`).
+- `[Filiala UNPIR]` — Filiala UNPIR de apartenență (`despre-cabinet.html`).
+- `[Data lansării]` — Data publicării oficiale în `politica-confidentialitate.html`, `politica-cookies.html` și `termeni-conditii.html`.
+
+### 2. Verificări și materiale din Secțiunile 5–7 ale chestionarului
+- **Completarea Secțiunilor 5–7 din chestionar** (detalii insolvență, prezentare „Despre Cabinet”, preferințe vizuale / materiale media).
+- **Verificare adresă email:** confirmare dacă adresa corectă este `theiscpertconta@gmail.com` (cu `iscpert`) sau `theicspertconta@gmail.com` (cu `icspert`, conform denumirii `The Icspert Contab SRL`).
+- **Ajustări logo (`img/logo-cristina.png`):** aplicarea eventualelor modificări grafice solicitate de beneficiară și actualizarea `favicon.svg` dacă este cazul.
+- **Fotografie profesională & Hero oficial (`index.html` și `despre-cabinet.html`):**
+  - Înlocuirea Hero-ului provizoriu cu gluma și poza `img/cristina-hero.jpeg` din `index.html` cu versiunea profesională finală.
+  - Înlocuirea cadrului `.portrait-slot` din `despre-cabinet.html` cu fotografia profesională reală (raport `4:5`, optimizată sub 250 KB).
+
+### 3. Domeniu, formular și SEO la publicare
+- **Domeniu final (`ExpertIorgaBrihac.ro`):** după activare, adăugarea `<link rel="canonical" ...>`, `og:url`, `sitemap.xml` și `robots.txt`, plus configurarea adresei de email profesionale pe domeniu (opțional).
+- **Formularul de contact (`contact.html`):** conectarea la un endpoint real de trimitere email (ex. Formspree / Web3Forms / backend propriu) și eliminarea notei tehnice `<p class="form-tech-note">`.
