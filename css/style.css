@@ -244,6 +244,35 @@ ul, ol {
 }
 
 /* ==========================================================================
+   Scroll Progress Bar
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1150;
+  pointer-events: none;
+  background-color: transparent;
+}
+
+.scroll-progress__bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 55%, var(--color-accent) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.scroll-progress.is-active .scroll-progress__bar {
+  opacity: 1;
+}
+
+/* ==========================================================================
    Header & Navigație
    ========================================================================== */
 .site-header {
@@ -254,10 +283,11 @@ ul, ol {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
-  transition: box-shadow var(--transition-base);
+  transition: box-shadow var(--transition-base), background-color var(--transition-base);
 }
 
 .site-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.985);
   box-shadow: var(--shadow-sm);
 }
 
@@ -294,6 +324,12 @@ ul, ol {
   background-color: var(--color-white);
   border: 1px solid rgba(15, 76, 92, 0.14);
   box-shadow: var(--shadow-xs);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow var(--transition-fast);
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-sm);
 }
 
 .brand-text {
@@ -334,9 +370,10 @@ ul, ol {
 }
 
 .nav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.45rem 0.65rem;
+  padding: 0.48rem 0.68rem;
   font-family: var(--font-heading);
   font-size: 0.88rem;
   font-weight: 500;
@@ -346,9 +383,29 @@ ul, ol {
   white-space: nowrap;
 }
 
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.68rem;
+  right: 0.68rem;
+  bottom: 0.22rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
 .nav-link:hover {
   color: var(--color-primary);
   background-color: var(--color-bg-subtle);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 .nav-link[aria-current="page"] {
@@ -375,7 +432,8 @@ ul, ol {
   color: var(--color-primary);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast),
+              color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
   white-space: nowrap;
 }
 
@@ -383,6 +441,8 @@ ul, ol {
   border-color: var(--color-primary);
   background-color: var(--color-primary-tint);
   color: var(--color-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-xs);
 }
 
 /* Buton hamburger mobil */
@@ -398,12 +458,16 @@ ul, ol {
   border-radius: var(--radius-sm);
   color: var(--color-primary-dark);
   cursor: pointer;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .nav-toggle:hover {
   background-color: var(--color-bg-subtle);
   border-color: var(--color-border-strong);
+}
+
+.nav-toggle:active {
+  transform: scale(0.96);
 }
 
 .nav-toggle svg {
@@ -427,6 +491,8 @@ ul, ol {
    Butoane
    ========================================================================== */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -441,14 +507,25 @@ ul, ol {
   cursor: pointer;
   text-decoration: none;
   transition: background-color var(--transition-fast), border-color var(--transition-fast),
-              color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+              color var(--transition-fast), transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .btn svg {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .btn--sm {
@@ -462,11 +539,25 @@ ul, ol {
   box-shadow: var(--shadow-xs);
 }
 
+.btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.24) 50%, transparent 78%);
+  transform: translateX(-135%);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
 .btn--primary:hover {
   background-color: var(--color-primary-dark);
   color: var(--color-white);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10, 53, 64, 0.22);
+}
+
+.btn--primary:hover::after {
+  transform: translateX(135%);
 }
 
 .btn--secondary {
@@ -479,7 +570,8 @@ ul, ol {
   border-color: var(--color-primary);
   background-color: var(--color-primary-tint);
   color: var(--color-primary-dark);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 76, 92, 0.1);
 }
 
 .btn--whatsapp {
@@ -492,7 +584,8 @@ ul, ol {
   background-color: var(--color-whatsapp);
   border-color: var(--color-whatsapp);
   color: var(--color-white);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(31, 122, 76, 0.24);
 }
 
 .btn--light {
@@ -503,7 +596,8 @@ ul, ol {
 .btn--light:hover {
   background-color: var(--color-bg-muted);
   color: var(--color-primary-dark);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
 }
 
 .btn--outline-light {
@@ -513,21 +607,99 @@ ul, ol {
 }
 
 .btn--outline-light:hover {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.14);
   border-color: var(--color-white);
   color: var(--color-white);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
 }
 
 /* ==========================================================================
    Hero Section (Acasă)
    ========================================================================== */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroGlowBreath {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-18px, 12px, 0) scale(1.09);
+    opacity: 1;
+  }
+}
+
+@keyframes heroGlowBreathAlt {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(16px, -10px, 0) scale(1.08);
+    opacity: 0.95;
+  }
+}
+
 .hero {
   position: relative;
   padding-block: clamp(3.75rem, 7vw, 6rem) clamp(3.5rem, 6.5vw, 5.25rem);
   background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
   border-bottom: 1px solid var(--color-border);
   overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.hero::before {
+  top: -120px;
+  right: -80px;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(15, 76, 92, 0.09) 0%, rgba(15, 76, 92, 0.025) 48%, transparent 72%);
+  animation: heroGlowBreath 11s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  bottom: -150px;
+  left: -100px;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(176, 141, 87, 0.09) 0%, rgba(176, 141, 87, 0.02) 50%, transparent 72%);
+  animation: heroGlowBreathAlt 14s ease-in-out infinite alternate;
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-grid {
@@ -537,9 +709,14 @@ ul, ol {
   align-items: center;
 }
 
+.hero .eyebrow {
+  animation: heroFadeUp 680ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+
 .hero-title {
   margin-bottom: 1rem;
   color: var(--color-primary-dark);
+  animation: heroFadeUp 720ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
 }
 
 .hero-punchline {
@@ -554,6 +731,7 @@ ul, ol {
   padding: 0.85rem 1.1rem;
   max-width: 600px;
   margin-bottom: 1.15rem;
+  animation: heroFadeUp 720ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
 }
 
 .hero-subtitle {
@@ -562,6 +740,7 @@ ul, ol {
   color: var(--color-text-secondary);
   max-width: 590px;
   margin-bottom: 2rem;
+  animation: heroFadeUp 720ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
 }
 
 .hero-actions {
@@ -569,6 +748,7 @@ ul, ol {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-bottom: 2.25rem;
+  animation: heroFadeUp 720ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both;
 }
 
 .hero-meta {
@@ -577,6 +757,7 @@ ul, ol {
   gap: 1.25rem 2rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--color-border);
+  animation: heroFadeUp 720ms cubic-bezier(0.22, 1, 0.36, 1) 480ms both;
 }
 
 .hero-meta-item {
@@ -602,6 +783,13 @@ ul, ol {
   border-radius: var(--radius-lg);
   padding: 2rem;
   box-shadow: var(--shadow-md);
+  animation: heroPanelIn 820ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 
 .hero-panel--photo {
@@ -721,12 +909,14 @@ ul, ol {
   border: 1px solid var(--color-border);
   background-color: var(--color-white);
   box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition-base), transform var(--transition-base);
+  transition: border-color 280ms ease, box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .practice-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  border-color: rgba(15, 76, 92, 0.3);
+  box-shadow: 0 16px 36px rgba(10, 53, 64, 0.11);
+  transform: translateY(-6px);
 }
 
 .practice-card--primary {
@@ -737,6 +927,10 @@ ul, ol {
 .practice-card--secondary {
   border-top: 4px solid var(--color-accent);
   background-color: var(--color-bg-subtle);
+}
+
+.practice-card--secondary:hover {
+  border-color: rgba(176, 141, 87, 0.45);
 }
 
 .practice-tag {
@@ -834,7 +1028,7 @@ ul, ol {
 .link-arrow svg {
   width: 17px;
   height: 17px;
-  transition: transform var(--transition-fast);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .link-arrow:hover {
@@ -842,7 +1036,7 @@ ul, ol {
 }
 
 .link-arrow:hover svg {
-  transform: translateX(4px);
+  transform: translateX(5px);
 }
 
 /* ==========================================================================
@@ -855,16 +1049,38 @@ ul, ol {
 }
 
 .pillar-card {
+  position: relative;
+  overflow: hidden;
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 1.65rem;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color 280ms ease, box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pillar-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 .pillar-card:hover {
-  border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-sm);
+  border-color: rgba(15, 76, 92, 0.28);
+  box-shadow: 0 14px 30px rgba(10, 53, 64, 0.1);
+  transform: translateY(-6px);
+}
+
+.pillar-card:hover::before {
+  transform: scaleX(1);
 }
 
 .pillar-icon {
@@ -877,6 +1093,14 @@ ul, ol {
   align-items: center;
   justify-content: center;
   margin-bottom: 1.15rem;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 260ms ease, color 260ms ease;
+}
+
+.pillar-card:hover .pillar-icon {
+  transform: scale(1.08);
+  background-color: var(--color-primary);
+  color: var(--color-white);
 }
 
 .pillar-icon svg {
@@ -906,10 +1130,37 @@ ul, ol {
 
 .step-card {
   position: relative;
+  overflow: hidden;
   padding: 1.85rem;
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  transition: border-color 280ms ease, box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.step-card:hover {
+  border-color: rgba(15, 76, 92, 0.28);
+  box-shadow: 0 14px 30px rgba(10, 53, 64, 0.1);
+  transform: translateY(-6px);
+}
+
+.step-card:hover::before {
+  transform: scaleX(1);
 }
 
 .step-number {
@@ -925,6 +1176,14 @@ ul, ol {
   font-size: 0.95rem;
   font-weight: 700;
   margin-bottom: 1.15rem;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 260ms ease, box-shadow 260ms ease;
+}
+
+.step-card:hover .step-number {
+  transform: scale(1.12);
+  background-color: var(--color-accent);
+  box-shadow: 0 6px 16px rgba(176, 141, 87, 0.35);
 }
 
 .step-card h3 {
@@ -1007,9 +1266,30 @@ ul, ol {
    Page Header (Pagini interioare)
    ========================================================================== */
 .page-hero {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
   border-bottom: 1px solid var(--color-border);
   padding-block: clamp(2.75rem, 5vw, 4.25rem);
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  top: -110px;
+  right: -70px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(15, 76, 92, 0.075) 0%, rgba(176, 141, 87, 0.03) 50%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+  animation: heroGlowBreath 12s ease-in-out infinite alternate;
+}
+
+.page-hero > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .breadcrumb {
@@ -1021,6 +1301,7 @@ ul, ol {
   color: var(--color-text-muted);
   margin-bottom: 1rem;
   list-style: none;
+  animation: heroFadeUp 580ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
 }
 
 .breadcrumb a {
@@ -1039,13 +1320,19 @@ ul, ol {
   max-width: 760px;
 }
 
+.page-hero-content .eyebrow {
+  animation: heroFadeUp 620ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
 .page-hero h1 {
   color: var(--color-primary-dark);
   margin-bottom: 0.85rem;
+  animation: heroFadeUp 680ms cubic-bezier(0.22, 1, 0.36, 1) 170ms both;
 }
 
 .page-hero .section-lead {
   margin-bottom: 0;
+  animation: heroFadeUp 680ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
 }
 
 /* ==========================================================================
@@ -1062,18 +1349,40 @@ ul, ol {
 }
 
 .service-card {
+  position: relative;
+  overflow: hidden;
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 1.85rem;
   display: flex;
   flex-direction: column;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color 280ms ease, box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 .service-card:hover {
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-sm);
+  border-color: rgba(15, 76, 92, 0.32);
+  box-shadow: 0 14px 32px rgba(10, 53, 64, 0.11);
+  transform: translateY(-6px);
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
 }
 
 .service-card-header {
@@ -1093,11 +1402,24 @@ ul, ol {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 260ms ease, color 260ms ease;
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.08);
+  background-color: var(--color-primary);
+  color: var(--color-white);
 }
 
 .service-icon--accent {
   background-color: var(--color-accent-tint);
   color: var(--color-accent-dark);
+}
+
+.service-card:hover .service-icon--accent {
+  background-color: var(--color-accent);
+  color: var(--color-white);
 }
 
 .service-icon svg {
@@ -1158,6 +1480,15 @@ ul, ol {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 1.15rem 1.25rem;
+  transition: border-color 260ms ease, background-color 260ms ease,
+              transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+}
+
+.audience-item:hover {
+  background-color: var(--color-white);
+  border-color: rgba(15, 76, 92, 0.28);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-sm);
 }
 
 .audience-item strong {
@@ -1226,6 +1557,12 @@ ul, ol {
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   box-shadow: var(--shadow-sm);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 
 .portrait-slot {
@@ -1300,9 +1637,23 @@ ul, ol {
   border-top: 3px solid var(--color-primary);
   border-radius: var(--radius-md);
   padding: 1.85rem;
+  transition: border-color 280ms ease, box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accreditation-card:hover {
+  border-color: rgba(15, 76, 92, 0.3);
+  border-top-color: var(--color-primary);
+  box-shadow: 0 14px 30px rgba(10, 53, 64, 0.1);
+  transform: translateY(-6px);
 }
 
 .accreditation-card--accent {
+  border-top-color: var(--color-accent);
+}
+
+.accreditation-card--accent:hover {
+  border-color: rgba(176, 141, 87, 0.42);
   border-top-color: var(--color-accent);
 }
 
@@ -1534,6 +1885,14 @@ textarea.form-control {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 260ms ease, color 260ms ease;
+}
+
+.contact-info-item:hover .contact-info-icon {
+  transform: scale(1.08);
+  background-color: var(--color-primary);
+  color: var(--color-white);
 }
 
 .contact-info-icon svg {
@@ -1823,6 +2182,44 @@ textarea.form-control {
   gap: 0.55rem;
 }
 
+@keyframes whatsappPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  8% {
+    transform: scale(1);
+    opacity: 0.62;
+  }
+  34% {
+    transform: scale(1.16, 1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.16, 1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes whatsappPulseCircle {
+  0% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  8% {
+    transform: scale(1);
+    opacity: 0.62;
+  }
+  34% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
 .whatsapp-float {
   position: fixed;
   right: 1.25rem;
@@ -1839,46 +2236,106 @@ textarea.form-control {
   font-size: 0.86rem;
   font-weight: 600;
   box-shadow: var(--shadow-md);
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  transition: background-color var(--transition-fast),
+              transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.whatsapp-float::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid rgba(31, 122, 76, 0.55);
+  pointer-events: none;
+  z-index: -1;
+  animation: whatsappPulse 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
 }
 
 .whatsapp-float:hover {
   background-color: var(--color-whatsapp-dark);
   color: var(--color-white);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(31, 122, 76, 0.32);
+}
+
+.whatsapp-float:hover::before {
+  animation-play-state: paused;
+  opacity: 0;
+}
+
+.whatsapp-float:active {
+  transform: translateY(-1px) scale(0.97);
 }
 
 .whatsapp-float svg {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.whatsapp-float:hover svg {
+  transform: scale(1.08);
 }
 
 /* ==========================================================================
-   Animație discretă la scroll
+   Animație fluidă la scroll (staggered reveal)
    ========================================================================== */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 420ms ease, transform 420ms ease;
+.reveal:not(.is-revealed) {
+  will-change: opacity, transform;
+  transition:
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+}
+
+/* Feedback discret la atingere pe mobil pentru carduri */
+@media (hover: none) {
+  .practice-card:active,
+  .pillar-card:active,
+  .step-card:active,
+  .service-card:active,
+  .accreditation-card:active {
+    transform: scale(0.99);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  .scroll-progress {
+    display: none;
+  }
+  .reveal,
+  .reveal:not(.is-visible) {
     opacity: 1;
     transform: none;
     transition: none;
+    will-change: auto;
+  }
+  .hero::before,
+  .hero::after,
+  .page-hero::before,
+  .whatsapp-float::before {
+    animation: none !important;
+  }
+  .whatsapp-float::before {
+    display: none;
   }
   *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }
 
@@ -1939,6 +2396,10 @@ textarea.form-control {
   .nav-link {
     padding: 0.85rem 1rem;
     font-size: 1rem;
+  }
+
+  .nav-link::after {
+    display: none;
   }
 
   .header-actions {
@@ -2028,6 +2489,10 @@ textarea.form-control {
     right: 0.85rem;
     bottom: 0.85rem;
     padding: 0.72rem;
+  }
+
+  .whatsapp-float::before {
+    animation-name: whatsappPulseCircle;
   }
 
   .whatsapp-float span {

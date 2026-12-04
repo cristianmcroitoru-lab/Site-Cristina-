@@ -1,14 +1,58 @@
 /**
  * ContaCristina — Script principal (zero dependențe externe)
  * Funcționalități:
+ *  - Bară fină de progres la scroll (GPU transform scaleX)
  *  - Meniu mobil accesibil
  *  - Shadow header la scroll
  *  - Banner consimțământ cookies (localStorage)
  *  - Validare client-side formular de contact + preselectare domeniu din URL
- *  - An curent în footer + animații discrete la scroll
+ *  - An curent în footer + animații scroll-reveal în cascadă (staggered)
  */
 (function () {
   'use strict';
+
+  var prefersReducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 0. Bară fină de progres la scroll */
+  if (!prefersReducedMotion && document.body) {
+    var progressWrap = document.createElement('div');
+    progressWrap.className = 'scroll-progress';
+    progressWrap.setAttribute('aria-hidden', 'true');
+
+    var progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress__bar';
+    progressWrap.appendChild(progressBar);
+    document.body.insertBefore(progressWrap, document.body.firstChild);
+
+    var progressTicking = false;
+    var updateScrollProgress = function () {
+      progressTicking = false;
+      var docEl = document.documentElement;
+      var scrollTop = window.scrollY || docEl.scrollTop || 0;
+      var maxScroll = docEl.scrollHeight - window.innerHeight;
+      if (maxScroll <= 40) {
+        progressWrap.classList.remove('is-active');
+        progressBar.style.transform = 'scaleX(0)';
+        return;
+      }
+      var ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+      progressWrap.classList.toggle('is-active', scrollTop > 4);
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    };
+
+    var requestProgressUpdate = function () {
+      if (!progressTicking) {
+        progressTicking = true;
+        window.requestAnimationFrame(updateScrollProgress);
+      }
+    };
+
+    window.addEventListener('scroll', requestProgressUpdate, { passive: true });
+    window.addEventListener('resize', requestProgressUpdate, { passive: true });
+    updateScrollProgress();
+  }
 
   /* 1. Sticky Header shadow la scroll */
   var header = document.querySelector('.site-header');
@@ -254,26 +298,99 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  /* 6. Reveal discret la scroll */
-  var revealEls = document.querySelectorAll('.reveal');
-  if (revealEls.length > 0 && 'IntersectionObserver' in window) {
+  /* 6. Scroll-reveal în cascadă (staggered) cu fallback sigur */
+  var autoRevealSelectors = [
+    '.section-header',
+    '.practice-card',
+    '.pillar-card',
+    '.step-card',
+    '.service-card',
+    '.accreditation-card',
+    '.contact-card',
+    '.about-content',
+    '.legal-document',
+    '.notice-box',
+    '.cta-band',
+    '.map-wrapper',
+    '.portrait-frame'
+  ].join(', ');
+
+  document.querySelectorAll(autoRevealSelectors).forEach(function (el) {
+    if (!el.classList.contains('reveal') && !el.closest('.reveal')) {
+      el.classList.add('reveal');
+    }
+  });
+
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+  var revealImmediate = function (el) {
+    el.classList.add('is-visible', 'is-revealed');
+  };
+
+  if (revealEls.length > 0 && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    var STAGGER_STEP_MS = 85;
+    var MAX_STAGGER_MS = 425;
+
+    var showElement = function (el, delayMs) {
+      if (el.classList.contains('is-visible')) {
+        return;
+      }
+      var safeDelay = Math.min(delayMs, MAX_STAGGER_MS);
+      el.style.setProperty('--reveal-delay', safeDelay + 'ms');
+      el.classList.add('is-visible');
+      window.setTimeout(function () {
+        el.classList.add('is-revealed');
+        el.style.removeProperty('--reveal-delay');
+      }, safeDelay + 700);
+    };
+
     var observer = new IntersectionObserver(
       function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
+        var visibleEntries = entries.filter(function (entry) {
+          return entry.isIntersecting;
+        });
+        if (visibleEntries.length === 0) {
+          return;
+        }
+
+        // Grupează sibling-urile după părinte pentru cascadă fluidă pe fiecare rând/grid
+        var parentCounters = new Map();
+        visibleEntries.forEach(function (entry) {
+          var target = entry.target;
+          var parent = target.parentElement || document.body;
+          var count = parentCounters.get(parent) || 0;
+          parentCounters.set(parent, count + 1);
+
+          showElement(target, count * STAGGER_STEP_MS);
+          observer.unobserve(target);
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
     );
+
     revealEls.forEach(function (el) {
       observer.observe(el);
     });
+
+    // Fallback sigur: dezvăluie orice element deja intrat în viewport sau rămas nevăzut
+    var ensureVisibleInViewport = function () {
+      var thresholdY = window.innerHeight * 0.98;
+      var fallbackIndex = 0;
+      revealEls.forEach(function (el) {
+        if (!el.classList.contains('is-visible')) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top < thresholdY && rect.bottom > 0) {
+            showElement(el, fallbackIndex * STAGGER_STEP_MS);
+            observer.unobserve(el);
+            fallbackIndex += 1;
+          }
+        }
+      });
+    };
+
+    window.requestAnimationFrame(ensureVisibleInViewport);
+    window.setTimeout(ensureVisibleInViewport, 1200);
   } else {
-    revealEls.forEach(function (el) {
-      el.classList.add('is-visible');
-    });
+    revealEls.forEach(revealImmediate);
   }
 })();
